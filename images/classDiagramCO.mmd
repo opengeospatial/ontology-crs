@@ -33,7 +33,7 @@ OperationParameter --|> 	GeneralOperationParameter
 ParameterValueGroup --|> 	GeneralParameterValue
 OperationParameterValue --|> 	GeneralParameterValue
 		
-GeographicObject --|>	iso19101:Geometry
+GeographicObject --|>	iso19101_Geometry
 
 class RegisterOperations	
 
@@ -42,5 +42,4 @@ RotationOperation --|> 	AffineTransformationOperation
 IdentityOperation --|> 	AffineTransformationOperation
 ShearOperation --|> 	AffineTransformationOperation
 TranslationOperation --|> 	AffineTransformationOperation
-AffineOperation --|> 	Conversion
-
+AffineTransformationOperation --|> 	Conversion

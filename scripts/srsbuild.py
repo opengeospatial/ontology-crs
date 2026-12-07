@@ -315,12 +315,14 @@ for file in os.listdir(directory):
     g.add((URIRef("https://w3id.org/geosrs/"+filename.replace(".csv","")+filename.replace(".csv","")),RDFS.label,Literal("SRS Ontology: "+curprefix.capitalize(),lang="en")))
     g.add((URIRef("https://w3id.org/geosrs/"+filename.replace(".csv","")+filename.replace(".csv","")),VANN.preferredNamespacePrefix,Literal(curprefix,datatype=XSD.string)))
     g.add((URIRef("https://w3id.org/geosrs/"+filename.replace(".csv","")+filename.replace(".csv","")),VANN.preferredNamespaceUri,Literal("https://w3id.org/geosrs/"+filename.replace(".csv","")+"/",datatype=XSD.anyURI)))
+    print("Processing classes: "+str(filename))
     if filename.endswith(".csv"): 
         with open(abspath+filename, newline='') as csvfile:
             reader = csv.DictReader(csvfile)
             for row in reader:
                 if "Concept" in row and row["Concept"]!="":
                     core=False
+                    print("CurConcept: "+str(row["Concept"]))
                     if "Core Class?" in row and row["Core Class?"]=="Core Ontology":
                         print("To Core: "+str(row["Concept"]))
                         adocdef="[[class_"+str(row["Concept"]).replace(" ","_")+"]]\n\n===== Class: "+str(row["Concept"])+"\n\n"
@@ -372,8 +374,8 @@ for file in os.listdir(directory):
                                 clsuri=row["SuperClass"].replace("geosrs:", getNSForClass(row["SuperClass"],classToPrefix))
                                 adocdef+=clsuri+"["+clsuri[clsuri.rfind("/")+1:]+"] "
                             adocdef+="\n\n"
-                        print(os.getcwd())
-                        print("Exists? spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"+" - "+str(os.path.exists("spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png")))
+                        #print(os.getcwd())
+                        #print("Exists? spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"+" - "+str(os.path.exists("spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png")))
                         if os.path.exists(str(os.getcwd())+"/spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"):
                             adocdef+="|Image\n|image:classes/"+str(row["Concept"].replace("geosrs:",""))+".png["+str(row["Concept"].replace("geosrs:",""))+" Image]\n\n"
                         if row["Concept"] in examples:
@@ -433,8 +435,8 @@ for file in os.listdir(directory):
                                 clsuri=row["SuperClass"].replace("geosrs:", getNSForClass(row["SuperClass"],classToPrefix))
                                 adocdef+=clsuri+"["+clsuri[clsuri.rfind("/")+1:]+"] "
                             adocdef+="\n\n"
-                        print(os.getcwd())
-                        print("Exists? spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"+" - "+str(os.path.exists("spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png")))
+                        #print(os.getcwd())
+                        #print("Exists? spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"+" - "+str(os.path.exists("spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png")))
                         if os.path.exists(str(os.getcwd())+"/spec/figures/classes/"+str(row["Concept"].replace("geosrs:",""))+".png"):
                             adocdef+="|Image\n|image:classes/"+str(row["Concept"].replace("geosrs:",""))+".png["+str(row["Concept"].replace("geosrs:",""))+" Image]\n\n"
                         if row["Concept"] in examples:
@@ -451,7 +453,7 @@ for file in os.listdir(directory):
     else:
         continue
 
-
+print(moduleToAdoc["06-core.adoc"])
 #print(prefixtoclasses)
 #print(classToPrefix)
 dirname = os.path.dirname(__file__)
@@ -620,6 +622,7 @@ dirname = os.path.dirname(__file__)
 abspath = os.path.join(dirname, '../csv/instance/')
 directory = os.fsencode(abspath)
 print(abspath)    
+print(moduleToRequirements)
 curprefix="geosrs_"+filename.replace(".csv","")
 curns="https://w3id.org/geosrs/"
 for file in os.listdir(directory):
@@ -798,9 +801,11 @@ generateAlignments()
 convertCSVToSHACLAndADoc()
 
 # Generate modspec elements
-
+print(moduleToAdoc)
 for ad in moduleToAdoc:
 	content=""
+	print(ad)
+	print(moduleToAdoc[ad])
 	with open("spec/sections/"+ad,"r") as file:
 		content=file.read()
 	for tag in re.findall(opentag+"(.+?)"+closetag,content): 

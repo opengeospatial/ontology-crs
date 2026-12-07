@@ -12,6 +12,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
+    - uses: fontist/setup-fontist@v2
+      with:
+        cache: false
+
+    - name: Install Fira Code (all formulas/styles)
+      run: |
+        fontist update
+        fontist install --formula fira_code --accept-all-licenses
+        fontist status "Fira Code"
+
+    - uses: actions-mn/setup@main
+
+    - name: Run Metanorma 🔧
+      run: |
+        pip install --pre bibtexparser
+        python scripts/processbibtex.py
+        mkdir -p ~/snap/metanorma/current
+        cp -r ~/.fontist ~/snap/metanorma/current/.fontist
+        metanorma site generate --agree-to-terms -o site
     - uses: actions/cache@v3
       with:
         path: ~/.fontist

@@ -8,6 +8,11 @@ image::cs.png[]
 The coordinate system module introduces different types of coordinate systems which are dinstinguished in geospatial science and applications.
 Coordinate systems are distinguished by their area of use, i.e planetary or interstellar and by their multidimensionality.
 
+=== Geodetic Coordinate Systems
+
+=== Curvilinear Coordinate Systems
+
+=== Temporal Coordinate Systems
 
 === Celestial Coordinate Systems
 
@@ -24,4 +29,16 @@ Galactic Coordinate System	A coordinate system with the Sun as its center, the p
 	
 - `SuperGalacticCoordinateSystem`:	A reference frame for the supercluster of galaxies that contains the Milky Way galaxy, referenced to a local relatively flat collection of galaxy clusters used to define the supergalactic plane.
 
+=== Other Coordinate System Specialisations
+
+- `AffineCoordinateSystem`:
+- `EngineeringCoordinateSystem`:
+- `CylindricalCoordinateSystem`:
+- `LocalCoordinateSystem`:
+- `ObliqueCoordinateSystem`:
+- `ParametricCoordinateSystem`:
+- `GridCoordinateSystem`:
+- `HexagonalCoordinateSystem`:
+- `PlanarCoordinateSystem`:
+- `PolarCoordinateSystem`:
 

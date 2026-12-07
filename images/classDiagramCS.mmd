@@ -5,53 +5,46 @@ classDiagram
 
     namespace Core {
         class CoordinateSystem
-        class CartesianCS
-        class LinearCS
-        class OrdinalCS
         class SphericalCS
-        class VerticalCS
-        class CSAxis
 }
 
-
+SphericalCS <|-- CoordinateSystem
 
 AffineCS <|-- CoordinateSystem
-
-CartesianCS <|-- CoordinateSystem
-CelestialCS <|-- CoordinateSystem
-ConicalCS <|-- OrthogonalCS
-CurvilinearCS <|-- CoordinateSystem
-CylindricalCS <|-- CoordinateSystem
-
-EclipticCS <|-- CelestialCS
-EllipsoidalCS <|-- OrthogonalCS
 EngineeringCS <|-- CoordinateSystem
-EquatorialCS <|-- CelestialCS
-GalacticCS <|-- CelestialCS
-GeodeticCS <|-- CoordinateSystem
-GeographicalCS <|-- SphericalCS 
-GeographicalCS <|-- GeodeticCS
+CylindricalCS <|-- CoordinateSystem
+LocalCS <|-- CoordinateSystem
+ObliqueCS <|-- CoordinateSystem
+ParametricCS <|-- CoordinateSystem
+
 GridCS <|-- CoordinateSystem
 HexagonalCS <|-- GridCS
 
-HorizontalCS <|-- CelestialCS
-LocalCS <|-- CoordinateSystem
-ObliqueCS <|-- CoordinateSystem
-
-OrthogonalCS <|-- CurvilinearCS
-ParametricCS <|-- CoordinateSystem
-PerifocalCS <|-- CelestialCS
 PlanarCS <|-- CoordinateSystem
 PolarCS <|-- PlanarCS
 
+GeodeticCS <|-- CoordinateSystem
+GeographicalCS <|-- SphericalCS 
+GeographicalCS <|-- GeodeticCS
+
+CurvilinearCS <|-- CoordinateSystem
 SkewCS <|-- CurvilinearCS
+OrthogonalCS <|-- CurvilinearCS
+EllipsoidalCS <|-- OrthogonalCS
+ConicalCS <|-- OrthogonalCS
+
+CelestialCS <|-- CoordinateSystem
+EclipticCS <|-- CelestialCS
+EquatorialCS <|-- CelestialCS
+GalacticCS <|-- CelestialCS
+HorizontalCS <|-- CelestialCS
+PerifocalCS <|-- CelestialCS
+SuperGalacticCS <|-- CelestialCS 
 
 DateTimeTemporalCS <|-- TemporalCS
 TemporalCountCS <|-- TemporalCS
-TemporalCS <|-- 1DCS
+TemporalCS <|-- CoordinateSystem
 TemporalMeasureCS <|-- TemporalCS
 
-SuperGalacticCS <|-- CelestialCS 
-SuperGalacticCS <|-- 3DCS
 
 

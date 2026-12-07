@@ -1,51 +1,57 @@
 ---
-title: Coordinate System Module
+title: Coordinate System Module - Full
 ---
 classDiagram
 
     namespace Core {
         class CoordinateSystem
         class CartesianCS
-        class EllipsoidalCS
         class LinearCS
         class OrdinalCS
         class SphericalCS
         class VerticalCS
-    }
+        class CSAxis
+}
 
-    CoordinateSystem <|-- AffineCS
-    CoordinateSystem <|-- BarycentricCS
-    CoordinateSystem <|-- CartesianCS
-    CoordinateSystem <|-- CelestialCS
-    OrthogonalCS <|-- ConicalCS
-    CoordinateSystem <|-- CurvilinearCS
-    CoordinateSystem <|-- CylindricalCS
-    CelestialCS <|-- EclipticCS
-    OrthogonalCS <|-- EllipsoidalCS
-    CoordinateSystem <|-- EngineeringCS
-    CelestialCS <|-- EquatorialCS
-    CelestialCS  <|-- GalacticCS
-    CoordinateSystem <|-- GeodeticCS
-    SphericalCS <|-- GeographicalCS
-    GeodeticCS <|-- GeographicalCS
-    CoordinateSystem <|-- GridCS
-    GridCS <|-- HexagonalCS
-    CelestialCS <|-- HorizontalCS
-    CoordinateSystem <|-- LinearCS
-    CoordinateSystem <|-- LocalCS
-    CoordinateSystem <|-- ObliqueCS
-    CoordinateSystem <|-- OrdinalCS
-    CurvilinearCS <|-- OrthogonalCS
-    CoordinateSystem <|-- ParametricCS
-    CelestialCS <|-- PerifocalCS
-    CoordinateSystem <|-- PlanarCS
-    PlanarCS <|-- PolarCS
-    CurvilinearCS <|-- SkewCS
-    CoordinateSystem <|-- SphericalCS
-    TemporalCS <|-- DateTimeTemporalCS
-    TemporalCS <|-- TemporalCountCS
-    CoordinateSystem <|-- TemporalCS
-    TemporalCS <|-- TemporalMeasureCS
-    CelestialCS  <|-- SuperGalacticCS
-    CoordinateSystem <|-- VerticalCS
+
+
+AffineCS <|-- CoordinateSystem
+
+CartesianCS <|-- CoordinateSystem
+CelestialCS <|-- CoordinateSystem
+ConicalCS <|-- OrthogonalCS
+CurvilinearCS <|-- CoordinateSystem
+CylindricalCS <|-- CoordinateSystem
+
+EclipticCS <|-- CelestialCS
+EllipsoidalCS <|-- OrthogonalCS
+EngineeringCS <|-- CoordinateSystem
+EquatorialCS <|-- CelestialCS
+GalacticCS <|-- CelestialCS
+GeodeticCS <|-- CoordinateSystem
+GeographicalCS <|-- SphericalCS 
+GeographicalCS <|-- GeodeticCS
+GridCS <|-- CoordinateSystem
+HexagonalCS <|-- GridCS
+
+HorizontalCS <|-- CelestialCS
+LocalCS <|-- CoordinateSystem
+ObliqueCS <|-- CoordinateSystem
+
+OrthogonalCS <|-- CurvilinearCS
+ParametricCS <|-- CoordinateSystem
+PerifocalCS <|-- CelestialCS
+PlanarCS <|-- CoordinateSystem
+PolarCS <|-- PlanarCS
+
+SkewCS <|-- CurvilinearCS
+
+DateTimeTemporalCS <|-- TemporalCS
+TemporalCountCS <|-- TemporalCS
+TemporalCS <|-- 1DCS
+TemporalMeasureCS <|-- TemporalCS
+
+SuperGalacticCS <|-- CelestialCS 
+SuperGalacticCS <|-- 3DCS
+
 
